@@ -26,7 +26,7 @@ header{background:#075e54;color:#fff;padding:10px 12px;display:flex;align-items:
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 .card{background:#fff;align-self:flex-start;border-radius:10px;border-top-left-radius:2px;padding:11px 12px;max-width:92%;box-shadow:0 1px 2px #0002;font-size:13.5px}
-.card h3{margin:0 0 2px;font-size:14.5px}
+.card h3{margin:0 0 2px;font-size:14.5px;text-align:start}
 .card .sub{color:#667781;font-size:11.5px;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #00000012}
 .row:last-of-type{border:0}
@@ -37,14 +37,15 @@ header{background:#075e54;color:#fff;padding:10px 12px;display:flex;align-items:
 .btn{display:block;text-align:center;margin-top:9px;background:#25d366;color:#04361f;text-decoration:none;font-weight:700;padding:9px;border-radius:8px;font-size:13.5px}
 .btn:hover{background:#1fbe5b}
 .note{font-size:10.5px;color:#667781;margin-top:8px;line-height:1.4}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:#efeae2;z-index:2}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:#efeae2;z-index:2;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
 .chips button{flex:0 0 auto;background:#fff;border:1px solid #d1d7db;color:#0b5d4b;border-radius:14px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:inherit}
 .chips button:hover{background:#f3fbf6}
 footer{display:flex;gap:7px;padding:7px 8px 10px;background:#f0f2f5;z-index:2;align-items:flex-end}
 footer textarea{flex:1;resize:none;border:0;border-radius:20px;padding:10px 13px;font-family:inherit;font-size:14px;max-height:96px;line-height:1.35;outline:none}
 footer button{width:42px;height:42px;border-radius:50%;border:0;background:#25d366;color:#fff;font-size:18px;cursor:pointer;flex:0 0 auto}
 footer button:disabled{opacity:.5;cursor:default}
-.banner{background:#fff8e1;color:#6b5b00;font-size:11.5px;padding:6px 12px;z-index:2;text-align:center}
+.banner{background:#fff8e1;color:#6b5b00;font-size:11px;padding:6px 12px;z-index:2;text-align:center;line-height:1.35}
 `;
 
 const CLIENT = String.raw`
@@ -90,7 +91,7 @@ function planCard(p){
     [t('free'), String(p.debtFreeYear)],
     [t('salary'), money(p.startingIncome) + ' / ' + (lang==='ar'?'سنة':'yr')]
   ];
-  var html = '<h3>' + esc(p.college) + '</h3><div class="sub">' + esc(p.major) + ' · ' + p.years + ' ' + (lang==='ar'?'سنين':'years') + '</div>';
+  var html = '<h3>' + esc(p.college) + '</h3><div class="sub">' + esc(p.major) + ' · ' + p.years + ' ' + (lang==='ar'?'سنين':'years') + (p.income ? ' · ' + (lang==='ar'?'دخل الأسرة ':'family income ') + money(p.income) : '') + '</div>';
   html += '<div class="big"><span>' + t('borrow') + '</span><b>' + money(p.borrowed) + '</b></div>';
   rows.forEach(function(r){ html += '<div class="row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; });
   if (p.link) html += '<a class="btn" target="_blank" rel="noopener" href="' + esc(p.link) + '">' + t('open') + '</a>';
