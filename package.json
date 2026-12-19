@@ -1,0 +1,16 @@
+{
+  "name": "jisr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jisr — a WhatsApp assistant for Arab students planning to study in the US, built on the GradBuddy Plan API",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test.mjs",
+    "build:colleges": "node scripts/build-colleges.mjs > /tmp/colleges.json"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

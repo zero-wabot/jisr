@@ -1,0 +1,12 @@
+name = "jisr"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Jisr runs on GradBuddy's public Plan API, so nothing is required to run it.
+# Set these two only when you connect a real WhatsApp number (see README).
+# [vars]
+# WHATSAPP_VERIFY_TOKEN = "a string you also paste into Meta's webhook form"
+# and the two secrets, never in this file:
+#   npx wrangler secret put WHATSAPP_TOKEN
+#   npx wrangler secret put WHATSAPP_PHONE_NUMBER_ID
