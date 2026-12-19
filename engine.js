@@ -218,8 +218,17 @@ export function summarizePlan(res, ctx) {
   const min = res.minimum || {};
   const years = p.graduation_time || 4;
   const grant = (p.scholarships || []).find((s) => /estimated/i.test(s.name || '')) || (p.scholarships || [])[0];
-  const monthly = Array.isArray(r.total_monthly_payments) ? r.total_monthly_payments[0] : null;
-  const minMonthly = Array.isArray(min.total_monthly_payments) ? min.total_monthly_payments[0] : null;
+  // The API's own words quote the rounded payments GradBuddy shows on the plan
+  // page, so prefer them over the first month of the series.
+  const lead = (res.explanation && res.explanation.lead) || '';
+  const suggestedFromLead = /\$([\d,]+) a month/.exec(lead);
+  const minimumFromLead = /\$([\d,]+) minimum/.exec(lead);
+  const monthly = suggestedFromLead
+    ? Number(suggestedFromLead[1].replace(/,/g, ''))
+    : Array.isArray(r.total_monthly_payments) ? r.total_monthly_payments[0] : null;
+  const minMonthly = minimumFromLead
+    ? Number(minimumFromLead[1].replace(/,/g, ''))
+    : Array.isArray(min.total_monthly_payments) ? min.total_monthly_payments[0] : null;
   return {
     college: (res.context && res.context.college_name) || (ctx.college && ctx.college.name) || '',
     major: p.major || (ctx.major && ctx.major.name) || '',
@@ -239,6 +248,7 @@ export function summarizePlan(res, ctx) {
     saved: Number.isFinite(r.total_cost) && Number.isFinite(min.total_cost) ? min.total_cost - r.total_cost : null,
     startingIncome: r.first_year_income || p.starting_income,
     debtFreeYear: debtFreeYear(res, years),
+    freeTuition: (res.context && res.context.free_tuition) || null,
     link: res.link && res.link.url ? res.link.url : null,
     estimated: (res.defaults && res.defaults.filled) || [],
     kind: res.outcome && res.outcome.kind,
@@ -257,6 +267,7 @@ function planText(plan, lang) {
       `Suggested payment: ${money(plan.monthly)} a month (the minimum is ${money(plan.minMonthly)})`,
       `Debt-free by ${plan.debtFreeYear}. First-year salary after graduating: ${money(plan.startingIncome)}`,
     ];
+    if (plan.freeTuition) lines.push('This plan assumes a free-tuition program covering your tuition: check its conditions with the school before relying on it.');
     if (plan.saved > 0) lines.push(`Paying the suggested amount instead of the minimum saves ${money(plan.saved)}.`);
     lines.push('', 'Full plan on GradBuddy:', plan.link || '(no link returned)', '', 'Estimates from GradBuddy, not an official offer.');
     return lines.join('\n');
@@ -272,6 +283,7 @@ function planText(plan, lang) {
     `القسط المقترح: ${money(plan.monthly)} شهريًا · الحد الأدنى ${money(plan.minMonthly)}`,
     `تسديد كامل بحلول ${plan.debtFreeYear} · أول راتب متوقع بعد التخرج ${money(plan.startingIncome)} في السنة`,
   ];
+  if (plan.freeTuition) lines.push('الخطة بتفترض برنامج تعليم مجاني بيغطي الرسوم الدراسية — راجع شروطه مع الجامعة قبل ما تعتمد عليها.');
   if (plan.saved > 0) lines.push(`لو دفعت المقترح بدل الحد الأدنى بتوفر ${money(plan.saved)}.`);
   lines.push('', 'الخطة كاملة على GradBuddy:', plan.link || '(مفيش رابط)', '', 'أرقام تقديرية من GradBuddy، مش عرض رسمي.');
   return lines.join('\n');
