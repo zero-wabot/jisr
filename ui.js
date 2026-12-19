@@ -91,7 +91,7 @@ function planCard(p){
     [t('free'), String(p.debtFreeYear)],
     [t('salary'), money(p.startingIncome) + ' / ' + (lang==='ar'?'سنة':'yr')]
   ];
-  var html = '<h3>' + esc(p.college) + '</h3><div class="sub">' + esc(p.major) + ' · ' + p.years + ' ' + (lang==='ar'?'سنين':'years') + (p.income ? ' · ' + (lang==='ar'?'دخل الأسرة ':'family income ') + money(p.income) : '') + '</div>';
+  var html = '<h3>' + esc(p.college) + '</h3><div class="sub">' + esc(p.major) + ' · ' + p.years + ' ' + (lang==='ar'?'سنين':'years') + (p.income ? ' · ' + (lang==='ar'?'دخل الأسرة ':'family income ') + '<span dir="ltr">' + money(p.income) + '</span>' : '') + '</div>';
   html += '<div class="big"><span>' + t('borrow') + '</span><b>' + money(p.borrowed) + '</b></div>';
   rows.forEach(function(r){ html += '<div class="row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; });
   if (p.link) html += '<a class="btn" target="_blank" rel="noopener" href="' + esc(p.link) + '">' + t('open') + '</a>';
